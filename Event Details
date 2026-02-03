@@ -1,0 +1,33 @@
+Event Details 
+  - Event ID: 4625
+  - Event Category: Failed Logon
+  - Log Source: Windows Security Event Log
+  - Target System: Local Windows workstation
+  - Observed Anomaly: Source computer name did not match the local host
+
+The failed logon attempt was reviewed using Windows Event Viewer. Key fields analyzed included:
+  - Time: 2022-02-12 7:05:29
+  - Account Name: administrator
+  - Logon Type: 3
+  - Source Network Address: 113.161.192.227
+  - Source Port: 62783
+  - Workstation Name: EC2AMAZ-UUEMPAU
+  - Authentication Package: NTLM
+  - Logon Process: NtLmSsp
+  - Failure Reason: Unknown user name or bad password.
+  - Status: No successful authentication observed
+
+More investigation on IP 113.161.192.227
+  - City: Douong Ung Chiem
+  - Country: Vietnam
+  - Resolve Host: static.vnpt.vn
+  - The IP has been reported for abuse in the past, according to AbuseIPDB
+
+Investigation Findings
+The failed logon attempt originated from a computer name that does not belong to this system. The attacker was attempting remote authentication. No corresponding successful logon events (Event ID 4624) were found for the 
+same account. 
+
+Conclusion
+This investigation demonstrates how a single failed authentication event can provide valuable insight into potential security risks. 
+By analyzing Windows Event ID 4625, I was able to identify anomalous login behavior and validate that no unauthorized access occurred. 
+Regular log review remains a critical component of effective system security monitoring.
